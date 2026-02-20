@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KodBanking</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>KodBanking</h1>
+      <nav>
+        <a href="/" data-page="home">Home</a>
+        <a href="/#login" data-page="login">Login</a>
+        <a href="/#register" data-page="register">Register</a>
+        <span id="user-nav" class="hidden">
+          <span id="welcome-user"></span>
+          <button type="button" id="btn-logout">Logout</button>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <section id="page-home" class="page">
+        <div class="hero">
+          <h2>Welcome to KodBanking</h2>
+          <p>Secure, stateless banking with JWT authentication.</p>
+          <div class="cta">
+            <a href="/#register" class="btn btn-primary">Register</a>
+            <a href="/#login" class="btn btn-secondary">Login</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-register" class="page hidden">
+        <div class="card">
+          <h2>Registration</h2>
+          <form id="form-register">
+            <label for="reg-username">Username</label>
+            <input id="reg-username" name="username" required autocomplete="username" />
+            <label for="reg-email">Email</label>
+            <input id="reg-email" name="email" type="email" required autocomplete="email" />
+            <label for="reg-password">Password</label>
+            <input id="reg-password" name="password" type="password" required autocomplete="new-password" />
+            <label for="reg-phone">Phone (optional)</label>
+            <input id="reg-phone" name="phone" type="tel" autocomplete="tel" />
+            <button type="submit" class="btn btn-primary">Register</button>
+          </form>
+          <p id="register-message" class="message hidden"></p>
+          <p><a href="/#login">Already have an account? Login</a></p>
+        </div>
+      </section>
+
+      <section id="page-login" class="page hidden">
+        <div class="card">
+          <h2>Login</h2>
+          <form id="form-login">
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" required autocomplete="username" />
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" required autocomplete="current-password" />
+            <button type="submit" class="btn btn-primary">Login</button>
+          </form>
+          <p id="login-message" class="message hidden"></p>
+          <p><a href="/#register">Create an account</a></p>
+        </div>
+      </section>
+
+      <section id="page-dashboard" class="page hidden">
+        <div class="card dashboard">
+          <h2>User Dashboard</h2>
+          <p>Welcome, <strong id="dashboard-username"></strong>.</p>
+          <div class="balance-section">
+            <button type="button" id="btn-balance" class="btn btn-primary">Check Balance</button>
+            <p id="balance-result" class="balance-result hidden"></p>
+          </div>
+          <p><a href="/#logout" id="link-logout">Logout</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>KodBanking &middot; Stateless JWT & Aiven MySQL</p>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
