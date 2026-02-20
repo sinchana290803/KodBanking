@@ -18,10 +18,17 @@ function parseDbUrl(url) {
 
 let pool;
 
+function allowInsecureSSL() {
+  const v = (process.env.DB_SSL_INSECURE || '').toLowerCase();
+  return v === 'true' || v === '1' || v === 'yes';
+}
+
 async function getPool() {
   if (pool) return pool;
   const fromUrl = parseDbUrl(process.env.DBurl);
-  const sslReject = process.env.DB_SSL_INSECURE !== 'true';
+  const sslOptions = allowInsecureSSL()
+    ? { rejectUnauthorized: false }
+    : { rejectUnauthorized: true };
   const config = fromUrl
     ? {
         host: fromUrl.host,
@@ -29,7 +36,7 @@ async function getPool() {
         user: fromUrl.user,
         password: fromUrl.password,
         database: fromUrl.database,
-        ssl: { rejectUnauthorized: sslReject },
+        ssl: sslOptions,
         waitForConnections: true,
         connectionLimit: 10,
         queueLimit: 0,
@@ -40,7 +47,7 @@ async function getPool() {
         user: process.env.DBusername || 'avnadmin',
         password: process.env.DBpassword,
         database: process.env.DB_NAME || 'defaultdb',
-        ssl: { rejectUnauthorized: sslReject },
+        ssl: sslOptions,
         waitForConnections: true,
         connectionLimit: 10,
         queueLimit: 0,
